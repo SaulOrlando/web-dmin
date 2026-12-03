@@ -8,12 +8,11 @@ public sealed record UsuarioAdminInfo(
     string Nombre,
     string Apellido,
     string Estado,
-    bool EsAdministrador);
+    string? Rol);
 
 /// <summary>
 /// Verifica en la base de datos que el usuario del JWT exista, esté activo
-/// y pertenezca a la tabla <c>administrador</c>. Replica la lógica de
-/// <c>obtener_administrador_actual</c> de FastAPI.
+/// y consulta su función en el panel.
 /// </summary>
 public sealed class AdminCheckService
 {
@@ -22,7 +21,7 @@ public sealed class AdminCheckService
                u.nombre                AS Nombre,
                u.apellido              AS Apellido,
                u.estado::text          AS Estado,
-               (a.id_administrador IS NOT NULL) AS EsAdministrador
+               a.rol                    AS Rol
         FROM public.usuario AS u
         LEFT JOIN public.administrador AS a
                ON a.id_usuario = u.id_usuario

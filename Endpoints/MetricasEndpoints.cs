@@ -8,7 +8,7 @@ public static class MetricasEndpoints
     public static IEndpointRouteBuilder MapMetricasEndpoints(this IEndpointRouteBuilder app)
     {
         var grupo = app.MapGroup("/api/metricas")
-            .RequireAuthorization(Politicas.EsAdministrador)
+            .RequireAuthorization(Politicas.VerMetricas)
             .WithTags("Métricas");
 
         grupo.MapGet("/resumen", async (IMetricasRepository repo, CancellationToken ct) =>
@@ -42,6 +42,7 @@ public static class MetricasEndpoints
                 return Results.Ok(await repo.ObtenerUsuariosDestacadosAsync(limite, ct));
             })
             .WithName("UsuariosDestacados")
+            .RequireAuthorization(Politicas.EsAdministrador)
             .WithSummary("Usuarios con más donaciones y más adopciones completadas.");
 
         grupo.MapGet("/reportes", async (
@@ -51,6 +52,7 @@ public static class MetricasEndpoints
                 return Results.Ok(await repo.ObtenerReportesAsync(limite, ct));
             })
             .WithName("ReportesMetricas")
+            .RequireAuthorization(Politicas.EsAdministrador)
             .WithSummary("Reportes por estado y usuarios más reportados.");
 
         return app;

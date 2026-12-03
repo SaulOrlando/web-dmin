@@ -62,6 +62,8 @@ builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy(Politicas.EsAdministrador, policy =>
         policy.Requirements.Add(new EsAdministradorRequirement()));
+    options.AddPolicy(Politicas.VerMetricas, policy =>
+        policy.Requirements.Add(new EsAdministradorRequirement(soloAdministrador: false)));
 });
 builder.Services.AddScoped<IAuthorizationHandler, EsAdministradorHandler>();
 

@@ -33,7 +33,7 @@ public sealed class EsAdministradorHandler : AuthorizationHandler<EsAdministrado
             return;
         }
 
-        if (!info.EsAdministrador)
+        if (info.Rol != "ADMINISTRADOR" && (requirement.SoloAdministrador || info.Rol != "ANALISTA"))
         {
             return;
         }
